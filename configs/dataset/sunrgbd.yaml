@@ -1,0 +1,7 @@
+_target_: emergent_canonical_frame.data.eval_datasets.AbsOriBench
+
+split: "sunrgbd"
+data_root: "${oc.env:ECF_DATA_ROOT,datasets}/abs_orientation_benchmark"
+cate: ~
+cad_root: "${oc.env:ECF_DATA_ROOT,datasets}/imagenet3d/CAD"
+fallback_mesh_root: "${oc.env:ECF_DATA_ROOT,datasets}/fallback_meshes"

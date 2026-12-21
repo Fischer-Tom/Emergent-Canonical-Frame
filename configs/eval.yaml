@@ -1,0 +1,22 @@
+defaults:
+    - dataset: imagenet3d
+    - model: default
+    - optim: default
+    - training: default
+    - override hydra/hydra_logging: disabled
+    - override hydra/job_logging: disabled
+    - _self_
+
+seed: 42
+
+evaluation:
+    checkpoint: null
+    symmetries_csv: symmetry_labels.csv
+    symmetry_metric: object # "legacy" reproduces the earlier (camera-side, Y-only) metric
+    device: cuda
+    num_workers: ~
+
+hydra:
+    output_subdir: null
+    run:
+        dir: .

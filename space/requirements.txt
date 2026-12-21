@@ -1,0 +1,2 @@
+emergent-canonical-frame[demo] @ git+https://github.com/Fischer-Tom/Emergent-Canonical-Frame.git@v0.1.0
+huggingface_hub>=1.16,<3
