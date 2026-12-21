@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "emergent-canonical-frame"
+version = "0.1.1"
+description = "Research code for emergent canonical object frames."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-DINOv3.md"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Tom Fischer" }
+]
+
+dependencies = [
+    "numpy",
+    "pillow",
+    "opencv-python-headless",
+    "einops>=0.6",
+    "poselib>=2",
+    "torch>=2.4",
+    "torchvision>=0.19",
+]
+
+
+[project.optional-dependencies]
+demo = [
+    "gradio>=6.32,<7",
+]
+# Install nvdiffrast and uco3d separately after PyTorch (see README).
+train = [
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "sqlalchemy>=2",
+]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = []
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
